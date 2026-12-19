@@ -79,7 +79,7 @@ const DATA = {
     { title: 'Motion 03', year: 2024, desc: '', src: '', yt: '' }
   ],
   about: {
-    photo: '', nameEn: 'Yoo HyunKyung', name: 'yyy',
+    photo: '', nameEn: 'Yoo Hyunkyung', name: 'yyy',
     intro: '귀엽고 재미있는 디자인을 좋아합니다.',
     interests: ['Graphic', 'Typography'],
     skills: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'Figma'],
@@ -395,7 +395,7 @@ function openAbout() {
       wc.innerHTML = `<div style="display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:22px">
         <div style="display:grid;gap:8px;align-content:start"><div style="aspect-ratio:3/4;border:1px dashed var(--k);display:grid;place-items:center;background:var(--ow)"><div style="text-align:center"><div style="font:26px var(--mono)">( ᵔ ᴗ ᵔ )</div><div class="note" style="margin-top:6px">profile.jpg</div></div></div>
           <span class="note">프로필 이미지 자리</span></div>
-        <div><p class="eyebrow" style="margin:0 0 6px">ABOUT ME</p><h2 class="ttl" style="font-size:44px">${A.nameEn ? esc(A.nameEn) : '<span class="ph">Your Name</span>'}</h2>
+        <div><p class="eyebrow" style="margin:0 0 6px">ABOUT ME</p><h2 class="ttl" style="font-size:38px">${A.nameEn ? esc(A.nameEn) : '<span class="ph">Your Name</span>'}</h2>
           <p class="kr" style="margin:4px 0 14px;font-size:15px;font-weight:600">${ph(A.name, '이름')}</p>
           <p class="kr" style="margin:0 0 18px;font-size:13px">${ph(A.intro, '짧은 자기소개를 입력하세요. 어떤 디자인을 좋아하고, 무엇을 만들고 싶은지 2–3문장으로.')}</p>
           <dl class="meta"><dt>INTERESTS</dt><dd><ul style="margin:0;padding:0;list-style:none" class="kr">${list(A.interests, '디자인 관심 분야')}</ul></dd>
