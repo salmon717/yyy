@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YyY — Personal Digital Workspace</title>
+<style>
+/* VOICE: quiet, playful, personal — a designer's own computer, not an OS clone
+   IDEA: a white desk where photographed objects are the icons and every room is a window
+   PICTURE: the YyY wallpaper — huge kaomoji face + YyY wordmark, with a thin black taskbar
+   COLOUR and TYPE: white / greys / black, one red apple; Relationship of Mélodrame titles, SUITE UI, Pretendard KR — only these three families
+   LAYOUT: full-viewport desktop, icons on the edges, windows float above, taskbar pinned to the bottom */
+@font-face{font-family:'Relationship of Melodrame';src:url('type/RelationshipOfMelodrame-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+/* Typography rule for functional windows: Hangul ALWAYS Pretendard Regular (one face answers every weight),
+   Latin body = SUITE, Latin display = Relationship of Mélodrame. unicode-range splits fonts per language inside one string. */
+@font-face{font-family:'YyY KR';src:url('type/Pretendard-Regular.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF,U+FFA0-FFDC}
+/* Punctuation & kaomoji symbols SUITE has no glyph for (– — • ˘ ¬ ・ …) → Pretendard Regular, never a system font */
+@font-face{font-family:'YyY SYM';src:url('type/Pretendard-Regular.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+A6,U+AC,U+B4,U+294-295,U+2D8-2D9,U+2F3,U+300-301,U+3B5,U+3C9,U+414,U+1D58,U+2013-2014,U+2022,U+203F,U+2042,U+204E,U+21B5,U+232B,U+2423,U+30CE,U+30FB,U+30FD,U+FF08-FF09,U+FF5E}
+/* same font file; metrics balanced around cap height so taskbar labels center optically (tuned on rendered ink: ascent 80% / descent 20%) */
+@font-face{font-family:'Relationship of Melodrame UI';src:url('type/RelationshipOfMelodrame-Regular.woff2') format('woff2');font-weight:400;font-display:swap;ascent-override:80%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:'SUITE';src:url('type/SUITE-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'SUITE';src:url('type/SUITE-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'SUITE';src:url('type/SUITE-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SUITE';src:url('type/SUITE-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'SUITE';src:url('type/SUITE-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SUITE';src:url('type/SUITE-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'SUITE';src:url('type/SUITE-Heavy.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-Thin.woff2') format('woff2');font-weight:100;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-ExtraLight.woff2') format('woff2');font-weight:200;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('type/Pretendard-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{color-scheme:light;--w:#FFFFFF;--ow:#F2F2F2;--lg:#F2F2F2;--mg:#000000;--dg:#000000;--k:#000000;--tb:42px;
+ --serif:'Relationship of Melodrame','SUITE','Pretendard',serif;--serif-ui:'Relationship of Melodrame UI','Relationship of Melodrame','SUITE',serif;
+ --ui:'SUITE','Pretendard',sans-serif;--kr:'Pretendard','SUITE',sans-serif;--px:'SUITE','Pretendard',sans-serif;--purple:#3E33ED;--bar:#F2F2F2;--mono:'SUITE','Pretendard',sans-serif;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--w);color:var(--k);font:14px/21px var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.kr{font-family:var(--kr);letter-spacing:-0.02em;line-height:21px}
+:focus-visible{outline:1px dashed var(--k);outline-offset:2px}
+::selection{background:var(--purple);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ BOOT / LOGIN ============ -->
+<style>
+#boot{position:fixed;inset:0;z-index:9000;background:var(--w);display:grid;place-items:center;transition:opacity .5s}
+#boot.out{opacity:0;pointer-events:none}
+.bootc{display:grid;justify-items:center;gap:18px;text-align:center}
+.bootc .mark{display:block;width:clamp(180px,24vw,340px);max-width:80vw;height:auto;-webkit-user-drag:none;user-select:none}
+.bootc .face{font:16px var(--mono);color:var(--dg);height:20px}
+.login{border:1px solid var(--k);width:280px;background:var(--w)}
+.login .bar{border-bottom:1px solid var(--k);padding:4px 8px;font-size:11px;letter-spacing:.04em;display:flex;justify-content:space-between}
+.login .bd{padding:14px;display:grid;gap:10px;text-align:left;font-size:12px}
+.login .u{border:1px solid var(--lg);padding:6px 8px;background:var(--ow);display:flex;justify-content:space-between}
+.login .prog{height:6px;border:1px solid var(--k);position:relative;overflow:hidden}
+.login .prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--k);transition:width .9s steps(12)}
+.btn{border:1px solid var(--k);background:var(--w);padding:6px 14px;font:600 12px var(--ui);letter-spacing:.06em;min-height:32px}
+.btn:hover{background:var(--k);color:var(--w)}
+.btn.inv{background:var(--k);color:var(--w)}.btn.inv:hover{background:var(--w);color:var(--k)}
+</style>
+<div id="boot">
+ <div class="bootc">
+  <img class="mark" src="img/logo.png" alt="YyY" width="347" height="174">
+  <div class="face" id="bootFace">( ᵔ ᴗ ᵔ )</div>
+  <div class="login">
+   <div class="bar"><span>LOG IN</span><span>v.2026</span></div>
+   <div class="bd">
+    <div class="u"><span>user</span><b>guest</b></div>
+    <div class="prog"><i id="bootBar"></i></div>
+    <button class="btn inv" id="enterBtn">ENTER ↵</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ DESKTOP / WALLPAPER ============ -->
+<style>
+#desk{position:fixed;inset:0 0 var(--tb) 0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#wall{position:absolute;inset:0;background:#fff;z-index:0}
+.wg{position:absolute;inset:0;pointer-events:none}
+.wg img{position:absolute;display:block;height:auto;-webkit-user-drag:none;user-select:none}
+/* reference 1410×790: logo x93 / w125, character x745 / w567, desktop height 748 */
+.wg .logo{left:6.6%;bottom:8%;width:min(8.9vw,15.9vh)}
+.wg .chara{left:52.8%;bottom:10.2%;width:min(40.2vw,71.8vh);pointer-events:auto;cursor:pointer;transform-origin:50% 90%}
+.wg .chara.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{30%{transform:translateY(-10px) rotate(-1.5deg)}60%{transform:translateY(0) rotate(.8deg)}}
+#icons{position:absolute;inset:0;pointer-events:none}
+.ic{position:absolute;pointer-events:auto;width:92px;display:grid;justify-items:center;gap:4px;padding:6px 2px 4px;cursor:default;touch-action:none}
+.ic .im{width:64px;height:64px;display:grid;place-items:center;transition:transform .15s}
+.ic .im svg{width:64px;height:64px;overflow:visible}
+.ic .lb{font:600 11px/14px var(--ui);letter-spacing:.04em;padding:1px 5px;text-align:center;background:#fff}
+.ic.sel .lb{background:var(--k);color:var(--w)}
+.ic.sel .im{filter:drop-shadow(0 0 0 #000)}
+.ic.sel .im svg{outline:1px dotted var(--k);outline-offset:3px}
+.ic:focus-visible{outline:0}.win:focus{outline:0}
+.ic.drag{opacity:.85;z-index:5}.ic.drag .im{transform:scale(1.06) rotate(-2deg)}
+.pop{position:absolute;font:16px var(--mono);pointer-events:none;animation:popup 1.4s ease-out forwards;white-space:nowrap;z-index:3}
+@keyframes popup{0%{opacity:0;transform:translate(-50%,0) scale(.8)}15%{opacity:1;transform:translate(-50%,-8px) scale(1)}100%{opacity:0;transform:translate(-50%,-46px)}}
+</style>
+<div id="desk">
+ <div id="wall">
+  <div class="wg">
+   <img class="logo" src="img/logo.png" alt="YyY">
+   <img class="chara" id="chara" src="img/character.png" alt="( ◕ ᴗ ◕ )♪">
+  </div>
+ </div>
+ <div id="icons"></div>
+</div>
+<div id="wins" style="position:fixed;inset:0 0 var(--tb) 0;pointer-events:none"></div>
+
+<!-- ============ WINDOW SYSTEM ============ -->
+<style>
+.win{position:absolute;pointer-events:auto;background:var(--w);border:1px solid var(--k);display:flex;flex-direction:column;max-width:calc(100vw - 8px);max-height:calc(100% - 4px);animation:winIn .18s ease-out}
+@keyframes winIn{from{opacity:0;transform:translateY(6px) scale(.985)}}
+.win{--ui:'YyY KR','SUITE','YyY SYM',sans-serif;--kr:'YyY KR','SUITE','YyY SYM',sans-serif;--serif:'YyY KR','Relationship of Melodrame','SUITE','YyY SYM',serif;--px:'YyY KR','SUITE','YyY SYM',sans-serif;--mono:'YyY KR','SUITE','YyY SYM',sans-serif;font-family:var(--ui);font-synthesis:none}
+.win.closing{animation:winOut .14s ease-in forwards}
+@keyframes winOut{to{opacity:0;transform:scale(.97)}}
+.win.min{display:none}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;max-height:100%;box-shadow:none}
+/* Monochrome title bars; focus shown by the title marker (filled = active, outlined = inactive). ABOUT ME alone uses Blue Violet. */
+.win.inactive .tb .tt::before{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.tb{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--k);padding:0 3px 0 8px;cursor:grab;touch-action:none;background:#FFFFFF;color:#000000}
+.tb:active{cursor:grabbing}
+.tb .tt{font:700 11px var(--ui);letter-spacing:.08em;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tt::before{content:"";width:7px;height:7px;background:currentColor;flex:none}
+.wb{display:flex;gap:2px;flex:none}
+.wb button{width:20px;height:18px;display:grid;place-items:center;border:1px solid transparent;color:inherit}
+.wb button:hover,.wb button:focus-visible{border-color:currentColor;outline:0}
+.win[data-id="about"] .tb{background:var(--purple);color:#FFFFFF}
+.wb svg{width:9px;height:9px;stroke:currentColor;stroke-width:1.4;fill:none}
+.wc{flex:1;overflow:auto;position:relative;min-height:0}
+.win.nomax .wb .bmax{display:none}
+.rs{position:absolute;right:0;bottom:0;width:14px;height:14px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--k) 50%,var(--k) 56%,transparent 56%,transparent 70%,var(--k) 70%,var(--k) 76%,transparent 76%)}
+.win.max .rs{display:none}
+.scroll-x{overflow-x:auto}
+.note{font:500 10.5px/14px var(--ui);color:var(--mg);letter-spacing:.02em}
+.eyebrow{font:700 10px var(--ui);letter-spacing:.12em;color:var(--dg)}
+.ttl{font:400 34px/1.05 var(--serif);letter-spacing:-.01em;margin:0}
+.ph{color:var(--mg)}
+</style>
+
+<!-- ============ TASKBAR & START ============ -->
+<style>
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--tb);background:var(--bar);border-top:1px solid var(--k);display:flex;align-items:center;gap:10px;padding:0 18px 0 13px;z-index:8000;user-select:none}
+#startBtn{display:flex;align-items:center;justify-content:center;height:26px;min-width:73px;padding:0 12px;background:var(--w);border:1px solid var(--dg);font:400 15px/1 var(--serif-ui);letter-spacing:.01em;flex:none}
+#startBtn:hover,#startBtn.on{background:var(--k);color:var(--w);border-color:var(--k)}
+/* label box trimmed to cap height + baseline, so flex centring centres the letters themselves on every OS */
+#startBtn .bl,#sndBtn .bl{display:block;line-height:1}
+@supports (text-box: trim-both cap alphabetic){#startBtn .bl,#sndBtn .bl{text-box:trim-both cap alphabetic}}
+#tabs{flex:1;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;height:100%}
+#tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;justify-content:center;flex:none;height:26px;line-height:1;max-width:150px;border:1px solid #fff;background:var(--w);padding:0 10px;font:400 11px var(--ui);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dg)}
+.tab>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab.act{border-color:var(--dg);color:var(--k)}
+.tab.mn{color:var(--mg);background:transparent;border-style:dashed}
+#sndBtn{display:flex;align-items:center;justify-content:center;height:26px;min-width:77px;padding:0 10px;background:var(--purple);color:#fff;border:1px solid var(--purple);font:400 15px/1 var(--serif-ui);flex:none;margin-right:6px}
+#sndBtn.off{background:var(--w);color:var(--purple)}
+#barFace{font:400 13px/1 var(--kr);letter-spacing:-.02em;white-space:pre;flex:none;cursor:default}
+#clock{display:flex;align-items:center;gap:8px;white-space:nowrap;cursor:default;font:400 13px/1 var(--kr);letter-spacing:-.02em;flex:none}
+#clock .t{font-variant-numeric:tabular-nums}
+#start{position:fixed;left:13px;bottom:calc(var(--tb) + 6px);z-index:8001;width:236px;background:var(--w);border:1px solid var(--k);display:none}
+#start.open{display:block;animation:winIn .14s}
+#start .hd{display:flex;align-items:end;justify-content:space-between;padding:12px 12px 10px;border-bottom:1px solid var(--k);background:var(--k);color:var(--w)}
+#start .hd .hl{display:block;height:27px;width:auto;filter:invert(1);-webkit-user-drag:none;user-select:none}  /* same img/logo.png; shown inverted only so the black artwork reads on the black header */
+#start .hd span{font:500 10px var(--ui);color:#F2F2F2;letter-spacing:.08em}
+#start ul{list-style:none;margin:0;padding:4px 0}
+#start li button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font:600 12px var(--ui);letter-spacing:.04em}
+#start li button:hover,#start li button:focus-visible{background:var(--k);color:var(--w);outline:0}
+#start li button small{font:500 10px var(--mono);color:var(--mg)}
+#start li button:hover small,#start li button:focus-visible small{color:inherit}
+#start li.has.open>button{background:var(--k);color:var(--w)}
+#start li.has.open>button small{color:inherit}
+/* right-side flyout: works list for Graphic / Branding / Motion */
+#startSub{position:fixed;z-index:8002;width:220px;background:var(--w);border:1px solid var(--k);display:none;padding:4px 0}
+#startSub.open{display:block;animation:subIn .14s ease-out}
+@keyframes subIn{from{opacity:0;transform:translateX(-4px)}}
+#startSub .sh{display:block;width:100%;text-align:left;padding:7px 12px 6px;font:700 10px var(--ui);letter-spacing:.1em;border-bottom:1px solid var(--lg);margin-bottom:3px}
+#startSub .sh:hover,#startSub .sh:focus-visible{background:var(--k);color:var(--w);outline:0}
+#startSub ul{list-style:none;margin:0;padding:0}
+#startSub li button{width:100%;display:flex;gap:8px;align-items:baseline;text-align:left;padding:6px 12px;font:500 11px var(--ui);letter-spacing:.02em}
+#startSub li button:hover,#startSub li button:focus-visible{background:var(--k);color:var(--w);outline:0}
+#startSub li button i{font:500 9.5px var(--mono);font-style:normal;flex:none;min-width:20px}
+#startSub li button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#start hr{border:0;border-top:1px solid var(--lg);margin:4px 0}
+#start .secret{display:block;padding:2px 12px 8px;font:500 9px var(--mono);color:transparent;text-align:right;cursor:help}
+#start .secret:hover{color:var(--mg)}
+#start .secret::before{content:"·";color:var(--lg);margin-right:6px}
+</style>
+<div id="bar">
+ <button id="startBtn" aria-haspopup="menu"><span class="bl">START</span></button>
+ <div id="tabs" role="tablist"></div>
+ <button id="sndBtn" title="UI 사운드 켜기/끄기"><span class="bl">SND ON</span></button>
+ <span id="barFace" title="( ˘ ᵕ ˘ )">( ˘ ᵕ ˘ )</span>
+ <div id="clock"><span class="ap" id="clkA">오전</span><span class="t" id="clkT">00 : 00</span></div>
+</div>
+<nav id="start" role="menu">
+ <div class="hd"><img class="hl" src="img/logo.png" alt="YyY" width="347" height="174"></div>
+ <ul id="startList"></ul>
+ <span class="secret">psst. thanks for clicking around ( ˘ ᵕ ˘ )</span>
+</nav>
+<nav id="startSub" role="menu" aria-label="works"></nav>
+
+<!-- ============ SHUTDOWN ============ -->
+<style>
+#off{position:fixed;inset:0;z-index:9500;background:var(--k);color:var(--w);display:none;place-items:center;text-align:center;cursor:pointer}
+#off.on{display:grid}
+#off p{font:400 clamp(28px,4vw,48px)/1.1 var(--serif);margin:0 0 10px}
+#off small{font:500 11px var(--ui);color:var(--mg);letter-spacing:.08em}
+</style>
+<div id="off"><div><p>It's now safe to close this tab.</p><small>(just kidding — click anywhere to log back in)</small></div></div>
+
+<script src="js/core.js"></script>
+<script src="js/content.js"></script>
+<script src="js/games.js"></script>
+<script src="js/music.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
