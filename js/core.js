@@ -25,7 +25,7 @@ const ICONSVG = {
 /* ---------- UI sound (tiny synthesized blips, after first interaction) ---------- */
 const SND = {
   on: store.get('yyy.snd', true), ctx: null,
-  ac() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (this.ctx.state === 'suspended') this.ctx.resume(); return this.ctx; },
+  ac() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (this.ctx.state !== 'running' && this.ctx.state !== 'closed') { try { this.ctx.resume(); } catch (e) {} } return this.ctx; },
   tone(f = 880, d = .05, type = 'square', vol = .04, slide = 0) {
     if (!this.on) return; const c = this.ac(); if (!c) return;
     const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
@@ -38,6 +38,15 @@ const SND = {
   close() { this.tone(700, .06, 'triangle', .05, .6); },
   err() { this.tone(180, .16, 'square', .05); setTimeout(() => this.tone(140, .2, 'square', .05), 120); }
 };
+
+/* Browsers pause audio until a click/keypress, and Safari/Chrome can pause it again (tab switch, sleep, headphones).
+   Wake it on every user gesture so effects never go silent. */
+['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, () => {
+  if (!SND.on) return;
+  const c = SND.ac(); if (!c) return;
+  if (!SND._primed) { SND._primed = true; try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} }
+}, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && SND.ctx && SND.ctx.state !== 'running') { try { SND.ctx.resume(); } catch (e) {} } });
 
 /* ---------- Clock (HH:MM, 24h, minute-aligned) ---------- */
 function startClock() {
