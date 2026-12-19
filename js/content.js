@@ -281,6 +281,18 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .card .mt b{font:400 21px/1.1 var(--serif)}
 .card .mt .r{display:flex;justify-content:space-between;font:600 10px var(--ui);letter-spacing:.08em;color:var(--dg)}
 .card .mt p{margin:2px 0 0;font-size:12.5px;color:var(--dg)}
+.mo{display:flex;flex-direction:column;height:100%;min-height:0}
+.mo .ch{flex:none}
+.mo .scr{flex:1 1 auto;min-height:180px;position:relative;background:#000;color:#fff;border-bottom:1px solid var(--k);overflow:hidden}
+.mo .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.mo .scr .empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;text-align:center}
+.mstrip{flex:none;display:flex;background:var(--w);overflow-x:auto;scroll-snap-type:x proximity}
+.mstrip .card{flex:0 0 220px;scroll-snap-align:start;border-right:1px solid var(--k)}
+.mstrip .card .th{position:relative;aspect-ratio:16/9}
+.mstrip .card .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mstrip .card .pl{position:absolute;inset:0;display:grid;place-items:center}
+.mstrip .card.on{outline:2px solid var(--k);outline-offset:-2px}
+.mstrip .card.on .th{filter:none}
 .split{display:grid;grid-template-columns:180px 1fr;height:100%}
 .side{border-right:1px solid var(--k);display:flex;flex-direction:column}
 .side button{text-align:left;padding:12px 14px;border-bottom:1px solid var(--lg);display:grid;gap:2px}
@@ -352,23 +364,27 @@ function openBranding() {
 /* ---------- MOTION ---------- */
 function openMotion() {
   openWin('motion', {
-    title: 'MOTION', w: 720, h: 580,
+    title: 'MOTION', w: 720, h: 700, minW: 360, minH: 360,
     render(wc, api) {
       let objUrl = null;
       api.onClose(() => objUrl && URL.revokeObjectURL(objUrl));
-      wc.innerHTML = `<div class="ch"><div><h2 class="ttl">Motion</h2></div></div>
-        <div class="scr" style="background:#000;color:#fff;aspect-ratio:16/9;max-height:330px;width:100%;display:grid;place-items:center;border-bottom:1px solid var(--k);position:relative"></div>
-        <div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${DATA.motion.map((m, i) => `<button class="card" data-i="${i}"><div class="th" style="position:relative">${m.thumb ? `<img src="${esc(m.thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : plate(i + 3)}<span style="position:absolute;inset:0;display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#fff" stroke="#000"/><path d="M15 12l11 7-11 7z"/></svg></span></div>
-        <div class="mt"><div class="r"><span>VIDEO</span><span>${m.year}</span></div><b>${esc(m.title)}</b>${m.desc ? `<p class="kr">${esc(m.desc)}</p>` : ''}</div></button>`).join('')}</div>`;
+      // column layout: title / stage (takes the free height) / one row of works that scrolls sideways
+      wc.style.overflow = 'hidden';
+      wc.innerHTML = `<div class="mo">
+        <div class="ch"><div><h2 class="ttl">Motion</h2></div></div>
+        <div class="scr"></div>
+        <div class="mstrip">${DATA.motion.map((m, i) => `<button class="card" data-i="${i}"><div class="th">${m.thumb ? `<img src="${esc(m.thumb)}" alt="">` : plate(i + 3)}<span class="pl"><svg width="34" height="34" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#fff" stroke="#000"/><path d="M15 12l11 7-11 7z"/></svg></span></div>
+        <div class="mt"><div class="r"><span>VIDEO</span><span>${esc(m.year)}</span></div><b>${esc(m.title)}</b>${m.desc ? `<p class="kr">${esc(m.desc)}</p>` : ''}</div></button>`).join('')}</div></div>`;
       const scr = $('.scr', wc);
+      const vid = (attrs, src) => `<video controls playsinline ${attrs}${src ? ` src="${esc(src)}"` : ''}></video>`;
       const play = i => {
         const m = DATA.motion[i];
-        $$('.card', wc).forEach(c => c.style.outline = +c.dataset.i === i ? '2px solid #000' : '');
-        if (m.src) { scr.innerHTML = `<video controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"${m.thumb ? ` poster="${esc(m.thumb)}"` : ''} src="${esc(m.src)}"></video>`; $('video', scr).onerror = () => fallback(m); return; }
+        $$('.card', wc).forEach(c => c.classList.toggle('on', +c.dataset.i === i));
+        if (m.src) { scr.innerHTML = vid(`preload="metadata"${m.thumb ? ` poster="${esc(m.thumb)}"` : ''}`, m.src); $('video', scr).onerror = () => fallback(m); return; }
         fallback(m);
       };
       const fallback = m => {
-        scr.innerHTML = `<div style="text-align:center;display:grid;gap:10px;justify-items:center;padding:20px">
+        scr.innerHTML = `<div class="empty">
           <div style="font:30px var(--mono)">(・_・;)</div>
           <div class="kr" style="font-size:13px;color:#F2F2F2">${esc(m.title)} — 아직 등록된 영상이 없어요.</div>
           ${m.yt ? `<a href="${esc(m.yt)}" target="_blank" rel="noopener" style="color:#fff;font:600 11px var(--ui)">YOUTUBE에서 보기 ↗</a>` : ''}
@@ -376,7 +392,7 @@ function openMotion() {
         $('input', scr).onchange = e => {
           const f = e.target.files[0]; if (!f) return;
           if (objUrl) URL.revokeObjectURL(objUrl); objUrl = URL.createObjectURL(f);
-          scr.innerHTML = `<video controls autoplay playsinline style="width:100%;height:100%;background:#000"></video>`; $('video', scr).src = objUrl;
+          scr.innerHTML = vid('autoplay'); $('video', scr).src = objUrl;
         };
       };
       $$('.card', wc).forEach(c => c.onclick = () => play(+c.dataset.i));
