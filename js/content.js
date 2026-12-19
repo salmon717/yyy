@@ -74,7 +74,7 @@ const DATA = {
   brandSections: ['Brand identity', 'Logo', 'Visual system', 'Packaging', 'Mockups'],
   motion: [
     // src: 'media/film.mp4' 처럼 영상 파일 경로, yt: 'https://youtu.be/...' 처럼 링크를 넣으면 연결됩니다.
-    { title: 'Motion 01', year: 2026, desc: '', src: '', yt: '' },
+    { title: 'Coseio Snail Girl', year: '', desc: '', src: 'media/motion-01.mp4', thumb: 'img/motion-01.jpg', yt: '' },
     { title: 'Motion 02', year: 2025, desc: '', src: '', yt: '' },
     { title: 'Motion 03', year: 2024, desc: '', src: '', yt: '' }
   ],
@@ -146,18 +146,31 @@ const INTRO = {
 };
 function introPlan() {
   const W = innerWidth, H = innerHeight - 42;
-  const s = clamp(Math.min(W / 1656, H / 885), 1, 1.2);
-  const ww = INTRO.size.welcome[0] * s, hw = INTRO.size.howto[0] * s, aw = INTRO.size.apple[0];
-  const L = 200, R = W - 120, free = R - L - (ww + hw + aw), g = INTRO.gaps, gs = g.reduce((x, y) => x + y, 0);
-  const gap = i => free > 0 ? free * g[i] / gs : 0;
-  let x = free > 0 ? L + gap(0) : Math.max(12, (W - (ww + hw + aw)) / 2);
-  const wx = x; x += ww + gap(1);
-  const hx = x; x += hw + gap(2);
-  const ax = Math.min(x, W - aw - 8);
-  return { s, W, H,
-    welcome: { x: wx, y: H * INTRO.top.welcome, w: ww, h: INTRO.size.welcome[1] * s },
-    howto: { x: hx, y: H * INTRO.top.howto, w: hw },
-    apple: { x: ax, y: H * INTRO.top.apple } };
+  const L = 200, R = W - 120;                     // keep clear of the left icon columns and the right icons
+  const aw = INTRO.size.apple[0], ah = INTRO.size.apple[1];
+  let s = clamp(Math.min(W / 1656, H / 885), 1, 1.2);
+  const row = INTRO.size.welcome[0] + INTRO.size.howto[0];
+  if (R - L - (row * s + aw) >= 0) {
+    // wide: staggered row — WELCOME (low) · HOW TO USE (high) · apple.jpg (middle)
+    const ww = INTRO.size.welcome[0] * s, hw = INTRO.size.howto[0] * s, free = R - L - (ww + hw + aw), g = INTRO.gaps, gs = g.reduce((x, y) => x + y, 0);
+    const gap = i => free * g[i] / gs;
+    const wx = L + gap(0), hx = wx + ww + gap(1), ax = hx + hw + gap(2);
+    return { s, W, H, mode: 'row',
+      welcome: { x: wx, y: H * INTRO.top.welcome, w: ww, h: INTRO.size.welcome[1] * s },
+      howto: { x: hx, y: H * INTRO.top.howto, w: hw },
+      apple: { x: ax, y: H * INTRO.top.apple } };
+  }
+  // medium: apple.jpg top-left, WELCOME under it, HOW TO USE on the right — nothing overlaps, kaomoji stays clear
+  s = clamp((R - L - 28) / row, .8, 1);
+  const ww = INTRO.size.welcome[0] * s, wh = INTRO.size.welcome[1] * s, hw = INTRO.size.howto[0] * s, hh = 330 * s;
+  const ch = $('#chara'), charTop = ch ? ch.getBoundingClientRect().top : H;
+  const ax = L + 8, ay = 10;
+  const wx = L, wy = Math.min(Math.max(H * .4, ay + ah + 14), H - wh - 12);
+  const hx = Math.max(wx + ww + 28, R - hw), hy = Math.max(10, Math.min(H * .175, charTop - hh - 14));
+  return { s, W, H, mode: 'stack2',
+    welcome: { x: wx, y: wy, w: ww, h: wh },
+    howto: { x: hx, y: hy, w: hw },
+    apple: { x: ax, y: ay } };
 }
 document.head.insertAdjacentHTML('beforeend', `<style>
 #intro{position:absolute;inset:0;pointer-events:none}
@@ -345,13 +358,13 @@ function openMotion() {
       api.onClose(() => objUrl && URL.revokeObjectURL(objUrl));
       wc.innerHTML = `<div class="ch"><div><h2 class="ttl">Motion</h2></div></div>
         <div class="scr" style="background:#000;color:#fff;aspect-ratio:16/9;max-height:330px;width:100%;display:grid;place-items:center;border-bottom:1px solid var(--k);position:relative"></div>
-        <div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${DATA.motion.map((m, i) => `<button class="card" data-i="${i}"><div class="th" style="position:relative">${plate(i + 3)}<span style="position:absolute;inset:0;display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#fff" stroke="#000"/><path d="M15 12l11 7-11 7z"/></svg></span></div>
+        <div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${DATA.motion.map((m, i) => `<button class="card" data-i="${i}"><div class="th" style="position:relative">${m.thumb ? `<img src="${esc(m.thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : plate(i + 3)}<span style="position:absolute;inset:0;display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#fff" stroke="#000"/><path d="M15 12l11 7-11 7z"/></svg></span></div>
         <div class="mt"><div class="r"><span>VIDEO</span><span>${m.year}</span></div><b>${esc(m.title)}</b>${m.desc ? `<p class="kr">${esc(m.desc)}</p>` : ''}</div></button>`).join('')}</div>`;
       const scr = $('.scr', wc);
       const play = i => {
         const m = DATA.motion[i];
         $$('.card', wc).forEach(c => c.style.outline = +c.dataset.i === i ? '2px solid #000' : '');
-        if (m.src) { scr.innerHTML = `<video controls playsinline style="width:100%;height:100%;background:#000" src="${esc(m.src)}"></video>`; $('video', scr).onerror = () => fallback(m); return; }
+        if (m.src) { scr.innerHTML = `<video controls playsinline preload="metadata" style="width:100%;height:100%;background:#000"${m.thumb ? ` poster="${esc(m.thumb)}"` : ''} src="${esc(m.src)}"></video>`; $('video', scr).onerror = () => fallback(m); return; }
         fallback(m);
       };
       const fallback = m => {
