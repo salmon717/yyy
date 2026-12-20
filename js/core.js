@@ -48,6 +48,26 @@ const SND = {
 }, { capture: true, passive: true }));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && SND.ctx && SND.ctx.state !== 'running') { try { SND.ctx.resume(); } catch (e) {} } });
 
+/* ---------- Click note: one small ♪ floats up from every mouse click ---------- */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.clickNote{position:fixed;z-index:99999;width:16px;height:22px;margin:-20px 0 0 -4px;pointer-events:none;animation:clickNote .9s cubic-bezier(.2,.7,.3,1) forwards}
+.clickNote svg{display:block;width:100%;height:100%;fill:#000}
+@keyframes clickNote{0%{opacity:0;transform:translate(0,4px) scale(.6) rotate(var(--r))}18%{opacity:1;transform:translate(0,-6px) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(var(--dx),-42px) scale(.9) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.clickNote{animation-duration:.01s}}
+</style>`);
+const NOTE_SVG = '<svg viewBox="0 0 16 22" aria-hidden="true"><path d="M6.4 1.2c0-.7.9-.9 1.3-.3.6 1 1.4 1.8 2.4 2.7 2 1.8 3.6 3.6 3.6 6.4 0 1.3-.4 2.5-1.1 3.5-.3.4-.9.1-.8-.4.2-.7.3-1.3.3-2 0-2-1.4-3.4-3.3-4.4v11.1c0 2.4-2.1 4-4.4 4C2.6 21.8 1 20.6 1 18.9c0-2 2-3.6 4.3-3.6.4 0 .8 0 1.1.1z"/></svg>';
+document.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.pointerType === 'touch' && !e.isPrimary) return;
+  const n = document.createElement('div');
+  n.className = 'clickNote'; n.innerHTML = NOTE_SVG;
+  n.style.left = e.clientX + 'px'; n.style.top = e.clientY + 'px';
+  n.style.setProperty('--r', (Math.random() * 24 - 12).toFixed(1) + 'deg');
+  n.style.setProperty('--dx', (Math.random() * 20 - 10).toFixed(1) + 'px');
+  document.body.appendChild(n);
+  n.addEventListener('animationend', () => n.remove());
+  setTimeout(() => n.remove(), 1500);
+}, { capture: true, passive: true });
+
 /* ---------- Clock (HH:MM, 24h, minute-aligned) ---------- */
 function startClock() {
   const A = $('#clkA'), T = $('#clkT'), C = $('#clock');
