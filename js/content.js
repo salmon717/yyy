@@ -36,10 +36,10 @@ const OBJ = {
    <path d="M20 19 Q32 9 44 19" fill="none" stroke="#000" stroke-width="2"/><rect x="5" y="18" width="54" height="34" rx="4" fill="#F2F2F2" stroke="#000" stroke-width="1"/>
    <circle cx="21" cy="35" r="11" fill="#000"/><circle cx="21" cy="35" r="10" fill="#000"/><rect x="37" y="23" width="17" height="9" fill="#fff" stroke="#000" stroke-width="1"/><path d="M39 28h13" stroke="#000" stroke-width="1"/><path d="M46 24v7" stroke="#000" stroke-width="1"/>
    <circle cx="41" cy="42" r="4.2" fill="#000"/><circle cx="51" cy="42" r="4.2" fill="#000"/><circle cx="40" cy="40.6" r="1" fill="#F2F2F2" stroke="#000" stroke-width="1"/><circle cx="50" cy="40.6" r="1" fill="#F2F2F2" stroke="#000" stroke-width="1"/></svg>`,
-  clipper: `<svg viewBox="0 0 64 64">
-   <ellipse cx="32" cy="50" rx="24" ry="3" fill="#F2F2F2"/>
-   <g transform="rotate(-16 32 32)"><path d="M6 36 Q6 30 12 30 L54 33 Q58 33.5 58 36 Q58 38.5 54 39 L12 42 Q6 42 6 36Z" fill="#F2F2F2" stroke="#000" stroke-width="1"/>
-   <path d="M14 29 Q36 18 56 26 Q58 27 56 29 Q36 24 16 32Z" fill="#F2F2F2" stroke="#000" stroke-width="1"/><circle cx="42" cy="31" r="2.2" fill="#F2F2F2" stroke="#000" stroke-width="1"/><circle cx="6" cy="36" r="4" fill="none" stroke="#000" stroke-width="1.4"/></g></svg>`
+  notebook: `<svg viewBox="0 0 64 64"><ellipse cx="33" cy="57" rx="20" ry="3" fill="#F2F2F2"/><g transform="rotate(-7 32 32)">
+   <rect x="16" y="11" width="35" height="44" rx="2" fill="#F2F2F2" stroke="#000" stroke-width="1"/><rect x="13" y="8" width="35" height="44" rx="2" fill="#fff" stroke="#000" stroke-width="1"/>
+   <path d="M19 21h23M19 27h23M19 33h23M19 39h15" stroke="#000" stroke-width="1"/><path d="M36 41.5c1.4-1.9 4.2-1.2 4.2.9 0 1.8-2.4 3.1-4.2 4.4-1.8-1.3-4.2-2.6-4.2-4.4 0-2.1 2.8-2.8 4.2-.9z" fill="#000" transform="translate(13 9) scale(.8)"/>
+   <g fill="#fff" stroke="#000" stroke-width="1"><circle cx="19" cy="8" r="2.3"/><circle cx="25" cy="8" r="2.3"/><circle cx="31" cy="8" r="2.3"/><circle cx="37" cy="8" r="2.3"/><circle cx="43" cy="8" r="2.3"/></g></g></svg>`
 };
 
 /* ---------- Monochrome generative plates (thumbnail placeholders) ---------- */
@@ -452,8 +452,3 @@ function openArchive() {
   });
 }
 
-/* ---------- Easter-egg objects ---------- */
-function openClip() {
-  SND.err();
-  dialog('ERROR', 'clip.tmp 파일을 열 수 없어요.<br>너무 날카로워서 위험합니다.', { face: '(@_@)', ok: '알겠어요' });
-}

@@ -3,7 +3,7 @@
    ========================================================= */
 const APPS = {
   graphic: openGraphic, branding: openBranding, motion: openMotion, about: openAbout, archive: openArchive,
-  playroom: openPlayRoom, music: openMusicRoom, apple: openImage, clip: openClip, howto: () => { SND.open(); openIntro('howto'); }
+  playroom: openPlayRoom, music: openMusicRoom, apple: openImage, guestbook: openGuestbook, howto: () => { SND.open(); openIntro('howto'); }
 };
 const ICONS = [
   { id: 'graphic', label: 'GRAPHIC', art: 'pencil', col: 0 },
@@ -14,7 +14,7 @@ const ICONS = [
   { id: 'playroom', label: 'PLAY ROOM', art: 'console', col: 2 },
   { id: 'music', label: 'MUSIC ROOM', art: 'radio', col: 2 },
   { id: 'apple', label: 'apple.jpg', art: 'apple', col: 1 },
-  { id: 'clip', label: 'clip.tmp', art: 'clipper', col: 1 }
+  { id: 'guestbook', label: 'GUESTBOOK', art: 'notebook', col: 1 }   // replaces clip.tmp — same slot
 ];
 
 /* ---------- Icons ---------- */
