@@ -3,18 +3,17 @@
    ========================================================= */
 const APPS = {
   graphic: openGraphic, branding: openBranding, motion: openMotion, about: openAbout, archive: openArchive,
-  playroom: openPlayRoom, music: openMusicRoom, apple: openImage, guestbook: openGuestbook, howto: () => { SND.open(); openIntro('howto'); }
+  playroom: openPlayRoom, music: openMusicRoom, apple: openImage, howto: () => { SND.open(); openIntro('howto'); }
 };
 const ICONS = [
   { id: 'graphic', label: 'GRAPHIC', art: 'pencil', col: 0 },
   { id: 'branding', label: 'BRANDING', art: 'stamp', col: 0 },
   { id: 'motion', label: 'MOTION', art: 'vhs', col: 0 },
-  { id: 'about', label: 'ABOUT ME', art: 'brush', col: 0 },
+  { id: 'about', label: 'ABOUT ME', art: 'clef', col: 0 },
   { id: 'archive', label: 'ARCHIVE', art: 'polaroid', col: 0 },
   { id: 'playroom', label: 'PLAY ROOM', art: 'console', col: 2 },
   { id: 'music', label: 'MUSIC ROOM', art: 'radio', col: 2 },
-  { id: 'apple', label: 'apple.jpg', art: 'apple', col: 1 },
-  { id: 'guestbook', label: 'GUESTBOOK', art: 'notebook', col: 1 }   // replaces clip.tmp — same slot
+  { id: 'apple', label: 'apple.jpg', art: 'apple', col: 1 }
 ];
 
 /* ---------- Icons ---------- */
