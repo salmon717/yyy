@@ -233,7 +233,7 @@ function openIntro(id) {
     : `<button class="ix" aria-label="닫기">${XSVG}</button><h2>&lt; HOW TO USE &gt;</h2>
        <p class="en">Click the desktop icons to explore different rooms, open windows, and discover what's inside. You can drag the windows around, minimize or close them, and switch between open tabs using the taskbar. Feel free to explore, play around, and make yourself at home!</p>
        <p class="ko">바탕화면의 아이콘을 클릭해 다양한 공간을 둘러보세요. 창은 드래그해서 자유롭게 이동할 수 있고, 최소화하거나 닫을 수도 있어요. 작업 표시줄에서 열려 있는 창을 전환할 수도 있답니다. 이것저것 눌러보고 자유롭게 구경해 보세요!</p>
-       <img src="img/logo.png" alt="YyY">`;
+       <img src="img/logo.svg" alt="YyY">`;
   el.style.zIndex = ++WM.z;
   el.addEventListener('pointerdown', e => {
     el.style.zIndex = ++WM.z;

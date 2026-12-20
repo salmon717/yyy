@@ -30,7 +30,7 @@ const SND = {
     if (!this.on) return; const c = this.ac(); if (!c) return;
     const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
     o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    g.gain.setValueAtTime(Math.min(vol * 1.8, .25), t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .02);
   },
   click() { this.tone(1400, .025, 'square', .025); },
