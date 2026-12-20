@@ -81,7 +81,7 @@ const DATA = {
   ],
   about: {
     photo: '', nameEn: 'Yoo Hyunkyung', name: 'yyy',
-    intro: '귀엽고 재미있는 디자인을 좋아합니다.',
+    intro: '그래픽 디자이너 유현경입니다.',
     interests: ['Graphic', 'Typography'],
     skills: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'Figma'],
     education: ['가천대학교 시각디자인과 재학중'],
@@ -407,32 +407,18 @@ function openAbout() {
   const A = DATA.about, ph = (v, t) => v ? esc(v) : `<span class="ph">${t}</span>`;
   const list = (a, t) => a.length ? a.map(x => `<li>${esc(x)}</li>`).join('') : `<li class="ph">${t}</li>`;
   openWin('about', {
-    title: 'ABOUT ME', w: 600, h: 600,
+    title: 'ABOUT ME', w: 600, h: 490,
     render(wc) {
       wc.innerHTML = `<div style="display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:22px">
-        <div style="display:grid;gap:8px;align-content:start"><div style="aspect-ratio:3/4;border:1px dashed var(--k);display:grid;place-items:center;background:var(--ow)"><div style="text-align:center"><div style="font:26px var(--mono)">( ᵔ ᴗ ᵔ )</div><div class="note" style="margin-top:6px">profile.jpg</div></div></div>
-          <span class="note">프로필 이미지 자리</span></div>
-        <div><p class="eyebrow" style="margin:0 0 6px">ABOUT ME</p><h2 class="ttl" style="font-size:38px">${A.nameEn ? esc(A.nameEn) : '<span class="ph">Your Name</span>'}</h2>
+        <div style="align-self:start"><img src="img/profile.jpg" alt="Yoo Hyunkyung profile" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--k)"></div>
+        <div><h2 class="ttl" style="font-size:38px;margin-top:0">${A.nameEn ? esc(A.nameEn) : '<span class="ph">Your Name</span>'}</h2>
           <p class="kr" style="margin:4px 0 14px;font-size:15px;font-weight:600">${ph(A.name, '이름')}</p>
           <p class="kr" style="margin:0 0 18px;font-size:13px">${ph(A.intro, '짧은 자기소개를 입력하세요. 어떤 디자인을 좋아하고, 무엇을 만들고 싶은지 2–3문장으로.')}</p>
           <dl class="meta"><dt>INTERESTS</dt><dd><ul style="margin:0;padding:0;list-style:none" class="kr">${list(A.interests, '디자인 관심 분야')}</ul></dd>
           <dt>SKILLS</dt><dd><ul style="margin:0;padding:0;list-style:none" class="kr">${list(A.skills, '툴 / 스킬')}</ul></dd>
           <dt>EDUCATION</dt><dd><ul style="margin:0;padding:0;list-style:none" class="kr">${list(A.education, '학력')}</ul></dd>
           <dt>CONTACT</dt><dd class="kr">${ph(A.contact.email, 'email')}<br>${A.contact.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(A.contact.instagram)}/" target="_blank" rel="noopener" style="color:inherit">${esc(A.contact.instagram)}</a>` : ph('', 'instagram')}</dd></dl>
-          <div class="robot" style="margin-top:22px;border:1px solid var(--k);display:flex;align-items:center;gap:12px;padding:10px 12px;max-width:290px;background:var(--ow)">
-            <button class="rb" aria-label="I'm not a robot" style="width:22px;height:22px;border:1px solid var(--k);background:var(--w);display:grid;place-items:center;flex:none"></button>
-            <span class="rt" style="font:600 12px var(--ui)">I'm not a robot</span><span style="margin-left:auto;font:9px var(--mono);color:var(--mg);text-align:right">yyyCAPTCHA<br>privacy · terms</span></div>
         </div></div>`;
-      let st = 0;
-      const rb = $('.rb', wc), rt = $('.rt', wc);
-      rb.onclick = () => {
-        if (st === 3) return;
-        rb.innerHTML = '<span style="width:12px;height:12px;border:2px solid var(--k);border-right-color:transparent;border-radius:50%;animation:spin .6s linear infinite"></span>';
-        setTimeout(() => {
-          if (st === 0) { rb.innerHTML = '✓'; rt.textContent = 'hmm… are you sure? (¬_¬ )'; st = 1; setTimeout(() => { rb.innerHTML = ''; st = 2; rt.textContent = 'please verify again, human.'; }, 1300); }
-          else { rb.innerHTML = '✓'; rt.textContent = 'verified human ( ᵔ ᴗ ᵔ )'; st = 3; SND.tone(990, .08, 'triangle', .06, 1.4); }
-        }, 700);
-      };
       if (wc.clientWidth < 460) wc.firstElementChild.style.gridTemplateColumns = '1fr';
     }
   });
